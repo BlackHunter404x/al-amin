@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UGkO7Kgb5kL1xNVxiezIDYEf8TMDGCI+jwljKr1tM0o=' 'sha256-3Mcb2rQ7QdQ+STqucUDpl3VeNaobHuzEadi4KhkaB9U='; style-src 'sha256-dYLmppElUx+RwyLy08ZgNNJgNa+HqajbRSW7kX0uA4A=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UGkO7Kgb5kL1xNVxiezIDYEf8TMDGCI+jwljKr1tM0o=' 'sha256-g+O9IkRfDI/2E6SWmb8vKZHtmeL636PLP98e+q8oI3Y='; style-src 'sha256-dYLmppElUx+RwyLy08ZgNNJgNa+HqajbRSW7kX0uA4A=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.counterapi.dev; media-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
@@ -358,7 +358,7 @@ footer{align-items:center}
         <div><b>6+</b> Projects built</div>
         <div><b>Chattogram</b> Current city</div>
         <div><b>Sherpur</b> Home district</div>
-        <div><b class="visit-count">1</b> Visits on this device</div>
+        <div><b class="total-visits">—</b> Total visits</div>
       </div>
     </div>
     <div class="hero-side">
@@ -636,7 +636,7 @@ footer{align-items:center}
 
 <footer class="wrap">
   <span>&copy; <span id="year"></span> MD Al Amin Hasan Anik — All rights reserved</span>
-  <span class="visit-counter">Visits on this device: <b class="visit-count">1</b></span>
+  <span class="visit-counter">Total visits: <b class="total-visits">—</b> · This device: <b class="visit-count">1</b></span>
   <span class="mono">Chattogram · Bangladesh</span>
 </footer>
 
@@ -689,7 +689,9 @@ footer{align-items:center}
     setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
 
-  // visitor counter (counted on this device only)
+  // visitor counter: visits on this device (local) + total visits
+  // across all visitors, counted once per browser session through
+  // CounterAPI so refreshes in the same session don't inflate it.
   var visits = 1;
   try {
     var stored = parseInt(window.localStorage.getItem('anik-portfolio-visits'), 10);
@@ -698,6 +700,44 @@ footer{align-items:center}
     window.localStorage.setItem('anik-portfolio-visits', String(visits));
   } catch(e) { visits = 1; }
   document.querySelectorAll('.visit-count').forEach(function(n){ n.textContent = visits; });
+
+  function showTotalVisits(count){
+    var label = Number(count).toLocaleString('en-US');
+    document.querySelectorAll('.total-visits').forEach(function(n){ n.textContent = label; });
+  }
+  (function countTotalVisit(){
+    var SESSION_KEY = 'anik-portfolio-total-visits';
+    try {
+      var cached = parseInt(window.sessionStorage.getItem(SESSION_KEY), 10);
+      if (isFinite(cached) && cached > 0) { showTotalVisits(cached); return; }
+    } catch(e) {}
+    if (!window.fetch) return; // very old browser: leave the dash
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 6000) : null;
+    fetch('https://api.counterapi.dev/v1/blackhunter404x-alamin/visits/up', {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      signal: controller ? controller.signal : undefined
+    }).then(function(res){
+      if (!res.ok) throw new Error('counter request failed');
+      return res.json();
+    }).then(function(data){
+      var count = null;
+      if (data) {
+        if (typeof data.count === 'number') count = data.count;
+        else if (typeof data.value === 'number') count = data.value;
+        else if (data.data && typeof data.data.count === 'number') count = data.data.count;
+        else if (data.data && typeof data.data.up_count === 'number') count = data.data.up_count;
+      }
+      if (count === null || !isFinite(count) || count < 0) throw new Error('unexpected counter response');
+      try { window.sessionStorage.setItem(SESSION_KEY, String(count)); } catch(e) {}
+      showTotalVisits(count);
+    }).catch(function(){
+      // CounterAPI unreachable: keep the dash, the rest of the page
+      // (including the on-device count in the footer) works as before.
+      if (timer) clearTimeout(timer);
+    }).then(function(){ if (timer) clearTimeout(timer); });
+  })();
 
   // rotating role
   var roles = ['Web Developer','App Developer','Cyber Security Expert','Ethical Hacker','Social Media Expert'];
