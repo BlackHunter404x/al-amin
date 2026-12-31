@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2EhB/DPIN903PBUW18tb0pfkPXUDFl5crXYzgt/qbX0='; style-src 'sha256-fPpIsvWWJqKuxCf/nr+hd2e4hTTL76JFdFeS9+qT5d8=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="MD Al Amin Hasan Anik — portfolio of a web developer, app developer and cyber security expert from Chattogram, Bangladesh">
@@ -171,9 +175,11 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
    edges on top, name and title in the card body below it */
 .hero-side{display:contents}
 .profile-card{grid-area:profile;justify-self:center;width:min(372px,100%);background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 28px 56px rgba(16,40,20,.16),0 4px 14px rgba(16,40,20,.08)}
-/* portrait frame matches the photo's natural 3:4 ratio, so nothing is cropped or stretched */
-.avatar{width:100%;aspect-ratio:3/4;background:var(--accent-soft)}
-.avatar img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;object-position:center center;display:block}
+/* passport-style display crop (35x45 frame): the untouched photo is shown
+   larger than the frame and centred, so only head, shoulders and upper
+   chest are visible; natural aspect ratio, no stretching or retouching */
+.avatar{width:100%;aspect-ratio:35/45;background:var(--accent-soft);overflow:hidden;position:relative}
+.avatar img{position:absolute;left:50%;top:-5.7%;width:137.5%;max-width:none;height:auto;transform:translateX(-50%);display:block}
 .profile-info{padding:24px 26px 28px;text-align:center;border-top:4px solid var(--accent);background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--accent-soft) 42%,var(--surface)))}
 .profile-name{font-size:25px;font-weight:800;line-height:1.25;letter-spacing:-.3px}
 .profile-role{margin:7px 0 0;color:var(--accent);font-weight:700;font-size:16px;line-height:1.45}
@@ -239,6 +245,57 @@ footer{align-items:center}
   section{padding:18px 0}
   .card,.profile-card{box-shadow:none}
 }
+/* security refactor: former inline styles as classes (CSP forbids inline style) */
+.code-head .dot-red{background:#ff5f57}
+.code-head .dot-yellow{background:#febc2e}
+.code-head .dot-green{background:#28c840}
+.bar i.w80{--w:80%}.bar i.w85{--w:85%}.bar i.w88{--w:88%}
+.bar i.w90{--w:90%}.bar i.w92{--w:92%}.bar i.w95{--w:95%}
+.btn-ghost-dark{background:transparent;color:var(--dark-ink);border-color:#26382a}
+
+/* anti-bot checks: "I'm not a robot" gate, math question, honeypot */
+.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.verify-label{font-weight:700;font-size:14.5px;color:var(--dark-ink)}
+.verify-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;align-items:stretch}
+@media(max-width:640px){.verify-row{grid-template-columns:1fr}}
+.robot-check{position:relative;display:flex;align-items:center;gap:14px;background:#f9f9f9;color:#1c1c1c;border:1px solid #d3d3d3;border-radius:12px;padding:14px 16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);min-height:76px;user-select:none;-webkit-user-select:none}
+.robot-check input{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:0;width:32px;height:32px;min-height:0;margin:0;cursor:pointer}
+.robot-check:focus-within{outline:2px solid #2fbf71;outline-offset:2px}
+.robot-box{position:relative;width:28px;height:28px;flex:none;background:#fff;border:2px solid #c1c1c1;border-radius:4px;display:grid;place-items:center}
+.robot-check:hover .robot-box{border-color:#9a9a9a}
+.robot-spinner{display:none;width:20px;height:20px;border-radius:50%;border:3px solid #d7e8dc;border-top-color:#0e7a3d;animation:robot-spin .7s linear infinite}
+@keyframes robot-spin{to{transform:rotate(360deg)}}
+.robot-tick{display:none;width:26px;height:26px;fill:none;stroke:#0e7a3d;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.robot-check.verifying .robot-box{border-color:transparent;background:transparent}
+.robot-check.verifying .robot-spinner{display:block}
+.robot-check.verified .robot-box{border-color:transparent;background:transparent}
+.robot-check.verified .robot-tick{display:block;animation:robot-pop .3s ease}
+@keyframes robot-pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.field label.robot-check{color:#1c1c1c;gap:11px;padding:14px 13px}
+.robot-text{font-size:15.5px;font-weight:500;color:#1c1c1c;white-space:nowrap}
+.robot-brand{margin-left:auto;flex:none;display:grid;justify-items:center;gap:2px;color:#5f6368;text-align:center}
+.robot-brand svg{width:27px;height:27px;fill:none;stroke:#0e7a3d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.robot-brand small{font-size:10.5px;line-height:1.25}
+.robot-check.verified .robot-brand small{color:#0e7a3d;font-weight:700}
+.robot-check.shake{animation:robot-shake .4s ease;border-color:#d93025}
+@keyframes robot-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.math-check{display:grid;gap:6px;align-content:start}
+.math-check label{font-weight:700;font-size:14.5px;color:var(--dark-ink)}
+.math-check label b{font-family:"JetBrains Mono",monospace;color:#7ee2a8;font-size:16px}
+.math-row{display:flex;gap:8px}
+.math-row input{flex:1;min-width:0;background:#0a130b;border:1.5px solid #2b4230;color:var(--dark-ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;min-height:50px}
+.math-row input:focus{outline:2px solid #2fbf71;outline-offset:2px;border-color:#2fbf71}
+.math-refresh{flex:none;width:50px;min-height:50px;display:grid;place-items:center;background:#0a130b;border:1.5px solid #2b4230;border-radius:12px;cursor:pointer;color:#7ee2a8}
+.math-refresh:hover{border-color:#2fbf71}
+.math-refresh svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.math-check small{color:var(--dark-muted);font-size:13px}
+
+/* nickname — small Telegram-style badge under the name */
+.nickname{margin:10px 0 14px;line-height:1}
+.nickname span{display:inline-flex;align-items:center;gap:9px;background:var(--dark);color:#7ee2a8;border:1px solid #1e3a24;border-radius:999px;padding:8px 15px 8px 19px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.34em;white-space:nowrap;box-shadow:0 6px 16px rgba(6,19,10,.18)}
+.nickname span::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fbf71;flex:none;box-shadow:0 0 0 3px rgba(47,191,113,.22)}
+.nickname-card{margin:11px 0 4px;text-align:center}
+.nickname-card span{font-size:11px;padding:7px 13px 7px 17px}
 </style>
 </head>
 <body>
@@ -269,6 +326,7 @@ footer{align-items:center}
     <div class="hero-intro">
       <span class="status"><span class="dot"></span> Open to new projects and work</span>
       <h1><span class="en">HELLO, I&rsquo;M</span>MD Al Amin<br>Hasan Anik</h1>
+      <p class="nickname"><span>BLACK HUNTER</span></p>
       <div class="role"><span id="typed">Web Developer</span><span class="cursor" aria-hidden="true"></span></div>
       <p class="lede">I build websites, Android apps and digital tools from Chattogram, Bangladesh. Alongside programming, I work in cyber security and social media — turning small ideas into usable products is what I do.</p>
       <div class="btns">
@@ -277,9 +335,9 @@ footer{align-items:center}
         <a class="btn" href="#contact">Get in touch</a>
       </div>
       <div class="hero-socials">
-        <a href="https://www.facebook.com/blackhunter404x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>Facebook</a>
-        <a href="https://www.linkedin.com/in/md-al-amin-hasan-anik-026bab454" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6.9 8.6H4V20h2.9V8.6zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.9c0-1.2.5-2 1.8-2 1.2 0 1.7.8 1.7 2V20H20v-6.6z"/></svg>LinkedIn</a>
-        <a href="https://github.com/BlackHunter404x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-2.8 17.6c.4.1.6-.2.6-.4v-1.5c-2.5.5-3-1.2-3-1.2-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-2-.2-4-1-4-4.4 0-1 .3-1.8.9-2.4-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.4.9a8.3 8.3 0 0 1 4.4 0c1.7-1.1 2.4-.9 2.4-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.4 0 3.4-2 4.2-4 4.4.3.3.6.8.6 1.7v2.5c0 .2.2.5.6.4A9 9 0 0 0 12 3z"/></svg>GitHub</a>
+        <a href="https://www.facebook.com/blackhunter404x" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>Facebook</a>
+        <a href="https://www.linkedin.com/in/md-al-amin-hasan-anik-026bab454" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M6.9 8.6H4V20h2.9V8.6zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.9c0-1.2.5-2 1.8-2 1.2 0 1.7.8 1.7 2V20H20v-6.6z"/></svg>LinkedIn</a>
+        <a href="https://github.com/BlackHunter404x" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-2.8 17.6c.4.1.6-.2.6-.4v-1.5c-2.5.5-3-1.2-3-1.2-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-2-.2-4-1-4-4.4 0-1 .3-1.8.9-2.4-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.4.9a8.3 8.3 0 0 1 4.4 0c1.7-1.1 2.4-.9 2.4-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.4 0 3.4-2 4.2-4 4.4.3.3.6.8.6 1.7v2.5c0 .2.2.5.6.4A9 9 0 0 0 12 3z"/></svg>GitHub</a>
       </div>
       <div class="meta-row">
         <div><b>6+</b> Projects built</div>
@@ -295,13 +353,14 @@ footer{align-items:center}
       </div>
       <div class="profile-info">
         <div class="profile-name">MD Al Amin Hasan Anik</div>
+        <p class="nickname nickname-card"><span>BLACK HUNTER</span></p>
         <p class="profile-role">Web Developer · App Developer<br>Cyber Security Expert</p>
         <p class="profile-place">Chattogram, Bangladesh</p>
         <div class="profile-tags"><span>Python</span><span>CSS</span><span>Android</span><span>Security</span></div>
       </div>
     </div>
     <div class="codecard" aria-label="Profile card">
-      <div class="code-head"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>anik.js</span></div>
+      <div class="code-head"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i><span>anik.js</span></div>
       <pre><span class="k">const</span> anik = {
   name: <span class="s">"MD Al Amin Hasan Anik"</span>,
   role: [<span class="s">"Web Developer"</span>, <span class="s">"App Developer"</span>, <span class="s">"Cyber Security"</span>],
@@ -348,10 +407,10 @@ footer{align-items:center}
         <p>From websites to Android apps — I take products the whole way, from idea to a finished release.</p>
         <div class="chips"><span class="chip">Web Development</span><span class="chip">App Development</span><span class="chip">Python</span><span class="chip">CSS</span><span class="chip">Programming</span></div>
         <div class="skill-bars">
-          <div><div class="bar-head"><span>Web Development</span><span>90%</span></div><div class="bar" role="img" aria-label="Web Development level 90 percent"><i style="--w:90%"></i></div></div>
-          <div><div class="bar-head"><span>CSS</span><span>90%</span></div><div class="bar" role="img" aria-label="CSS level 90 percent"><i style="--w:90%"></i></div></div>
-          <div><div class="bar-head"><span>App Development</span><span>85%</span></div><div class="bar" role="img" aria-label="App Development level 85 percent"><i style="--w:85%"></i></div></div>
-          <div><div class="bar-head"><span>Python</span><span>80%</span></div><div class="bar" role="img" aria-label="Python level 80 percent"><i style="--w:80%"></i></div></div>
+          <div><div class="bar-head"><span>Web Development</span><span>90%</span></div><div class="bar" role="img" aria-label="Web Development level 90 percent"><i class="w90"></i></div></div>
+          <div><div class="bar-head"><span>CSS</span><span>90%</span></div><div class="bar" role="img" aria-label="CSS level 90 percent"><i class="w90"></i></div></div>
+          <div><div class="bar-head"><span>App Development</span><span>85%</span></div><div class="bar" role="img" aria-label="App Development level 85 percent"><i class="w85"></i></div></div>
+          <div><div class="bar-head"><span>Python</span><span>80%</span></div><div class="bar" role="img" aria-label="Python level 80 percent"><i class="w80"></i></div></div>
         </div>
       </div>
       <div class="card">
@@ -360,9 +419,9 @@ footer{align-items:center}
         <p>Account and system security — spotting risks and putting the right protections in place.</p>
         <div class="chips"><span class="chip">Ethical Hacking</span><span class="chip">Cyber Security</span><span class="chip">Account Safety</span></div>
         <div class="skill-bars">
-          <div><div class="bar-head"><span>Account Safety</span><span>90%</span></div><div class="bar" role="img" aria-label="Account Safety level 90 percent"><i style="--w:90%"></i></div></div>
-          <div><div class="bar-head"><span>Cyber Security</span><span>88%</span></div><div class="bar" role="img" aria-label="Cyber Security level 88 percent"><i style="--w:88%"></i></div></div>
-          <div><div class="bar-head"><span>Ethical Hacking</span><span>85%</span></div><div class="bar" role="img" aria-label="Ethical Hacking level 85 percent"><i style="--w:85%"></i></div></div>
+          <div><div class="bar-head"><span>Account Safety</span><span>90%</span></div><div class="bar" role="img" aria-label="Account Safety level 90 percent"><i class="w90"></i></div></div>
+          <div><div class="bar-head"><span>Cyber Security</span><span>88%</span></div><div class="bar" role="img" aria-label="Cyber Security level 88 percent"><i class="w88"></i></div></div>
+          <div><div class="bar-head"><span>Ethical Hacking</span><span>85%</span></div><div class="bar" role="img" aria-label="Ethical Hacking level 85 percent"><i class="w85"></i></div></div>
         </div>
       </div>
       <div class="card">
@@ -371,9 +430,9 @@ footer{align-items:center}
         <p>Real experience in community moderation and page management — I help run a large student community every day.</p>
         <div class="chips"><span class="chip">Social Media Expert</span><span class="chip">Community Moderation</span><span class="chip">Page Management</span></div>
         <div class="skill-bars">
-          <div><div class="bar-head"><span>Community Moderation</span><span>95%</span></div><div class="bar" role="img" aria-label="Community Moderation level 95 percent"><i style="--w:95%"></i></div></div>
-          <div><div class="bar-head"><span>Social Media</span><span>92%</span></div><div class="bar" role="img" aria-label="Social Media level 92 percent"><i style="--w:92%"></i></div></div>
-          <div><div class="bar-head"><span>Page Management</span><span>88%</span></div><div class="bar" role="img" aria-label="Page Management level 88 percent"><i style="--w:88%"></i></div></div>
+          <div><div class="bar-head"><span>Community Moderation</span><span>95%</span></div><div class="bar" role="img" aria-label="Community Moderation level 95 percent"><i class="w95"></i></div></div>
+          <div><div class="bar-head"><span>Social Media</span><span>92%</span></div><div class="bar" role="img" aria-label="Social Media level 92 percent"><i class="w92"></i></div></div>
+          <div><div class="bar-head"><span>Page Management</span><span>88%</span></div><div class="bar" role="img" aria-label="Page Management level 88 percent"><i class="w88"></i></div></div>
         </div>
       </div>
     </div>
@@ -396,42 +455,42 @@ footer{align-items:center}
         <div class="proj-top"><span class="proj-badge">SF</span><h3>StudyForce</h3><span class="cat">App</span></div>
         <p>An Android app for staying focused while studying — with a focus timer and distraction-reduction features. v3.1.2 is publicly released.</p>
         <div class="tags"><span>Android</span><span>Focus</span><span>Study</span></div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x/StudyForce-App/releases/tag/v3.1.2" target="_blank" rel="noopener">Download v3.1.2 &rarr;</a><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x/StudyForce-App/releases/tag/v3.1.2" target="_blank" rel="noopener noreferrer">Download v3.1.2 &rarr;</a><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </article>
       <article class="card proj" data-cat="app">
         <div class="proj-visual v-record" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="66" cy="120" r="52" fill="rgba(255,255,255,.06)"/><circle cx="348" cy="26" r="42" fill="rgba(255,255,255,.06)"/><rect x="162" y="16" width="76" height="120" rx="15" fill="rgba(255,255,255,.10)" stroke="#cfe6f5" stroke-width="3"/><rect x="186" y="24" width="28" height="5" rx="2.5" fill="#cfe6f5"/><circle cx="200" cy="70" r="21" fill="none" stroke="#ff5f57" stroke-width="5"/><circle cx="200" cy="70" r="9" fill="#ff5f57"/><path d="M178 112h44" stroke="rgba(255,255,255,.6)" stroke-width="5" stroke-linecap="round"/><path d="M120 52h-26M120 76h-38M120 100h-26M280 52h26M280 76h38M280 100h26" stroke="#7ee2a8" stroke-width="5" stroke-linecap="round" opacity=".75"/></svg></div>
         <div class="proj-top"><span class="proj-badge">SN</span><h3>ScreenNova</h3><span class="cat">App</span></div>
         <p>A screen recorder app (v6.0.1) built for light, fast recording, with a publicly available installer.</p>
         <div class="tags"><span>Screen Recorder</span><span>v6.0.1</span></div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a></div>
       </article>
       <article class="card proj" data-cat="app">
         <div class="proj-visual v-recnova" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="352" cy="118" r="56" fill="rgba(255,255,255,.06)"/><circle cx="44" cy="30" r="40" fill="rgba(255,255,255,.06)"/><g fill="#c9a7ff"><rect x="104" y="62" width="11" height="28" rx="5.5"/><rect x="128" y="48" width="11" height="56" rx="5.5"/><rect x="152" y="34" width="11" height="84" rx="5.5"/><rect x="176" y="52" width="11" height="48" rx="5.5" fill="#ffd479"/><rect x="200" y="24" width="11" height="104" rx="5.5"/><rect x="224" y="44" width="11" height="64" rx="5.5"/><rect x="248" y="58" width="11" height="36" rx="5.5" fill="#7ee2a8"/><rect x="272" y="68" width="11" height="16" rx="5.5"/></g><path d="M92 126h216" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/></svg></div>
         <div class="proj-top"><span class="proj-badge">RN</span><h3>RecNova</h3><span class="cat">App</span></div>
         <p>A recording-focused Android app, built through an automated GitHub Actions pipeline.</p>
         <div class="tags"><span>Android</span><span>CI Build</span></div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a></div>
       </article>
       <article class="card proj" data-cat="app">
         <div class="proj-visual v-qr" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="58" cy="126" r="50" fill="rgba(255,255,255,.06)"/><circle cx="350" cy="24" r="44" fill="rgba(255,255,255,.06)"/><rect x="146" y="22" width="108" height="108" rx="14" fill="#f4fff8"/><g fill="#0b2e2a"><rect x="160" y="36" width="28" height="28"/><rect x="212" y="36" width="28" height="28"/><rect x="160" y="88" width="28" height="28"/><rect x="198" y="44" width="10" height="10"/><rect x="198" y="66" width="10" height="10"/><rect x="220" y="76" width="10" height="10"/><rect x="198" y="88" width="10" height="10"/><rect x="220" y="98" width="10" height="10"/><rect x="176" y="76" width="10" height="10"/></g><g fill="#f4fff8"><rect x="167" y="43" width="14" height="14"/><rect x="219" y="43" width="14" height="14"/><rect x="167" y="95" width="14" height="14"/></g><g fill="#0e7a3d"><rect x="171" y="47" width="6" height="6"/><rect x="223" y="47" width="6" height="6"/><rect x="171" y="99" width="6" height="6"/></g><path d="M128 40v-12h16M256 28h16v12M272 112v12h-16M144 124h-16v-12" fill="none" stroke="#ffd479" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="proj-top"><span class="proj-badge">QR</span><h3>QR-Nova</h3><span class="cat">App</span></div>
         <p>An Android app for scanning and creating QR codes — simple interface, fast scanning.</p>
         <div class="tags"><span>Android</span><span>QR</span></div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a></div>
       </article>
       <article class="card proj" data-cat="game">
         <div class="proj-visual v-game" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="326" cy="38" r="21" fill="#ffd479"/><circle cx="318" cy="32" r="18" fill="#0d2138"/><g fill="#e8f5e9"><circle cx="52" cy="30" r="2.4"/><circle cx="112" cy="20" r="2"/><circle cx="176" cy="34" r="2.4"/><circle cx="240" cy="18" r="2"/><circle cx="86" cy="54" r="1.8"/></g><path d="M0 118 92 52l58 44 70-62 84 66 96-48v100H0z" fill="#0e3a22"/><path d="M0 132 110 82l76 36 92-44 122 42v36H0z" fill="#14532d"/><g fill="#072b16"><path d="M66 128l13-34 13 34z"/><path d="M292 130l13-36 13 36z"/><path d="M330 134l10-26 10 26z"/></g><path d="M150 140c26-8 52 6 78-2 20-6 40 2 58 0" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg></div>
         <div class="proj-top"><span class="proj-badge">3D</span><h3>Black Hunter Survival</h3><span class="cat">Game</span></div>
         <p>A single-player 3D survival game — jungle, lake and river; hunt and build by day, face zombie attacks at night. Optimized to run smoothly even on low-end phones.</p>
         <div class="tags"><span>3D Game</span><span>Android</span><span>Offline</span></div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a></div>
       </article>
       <article class="card proj" data-cat="tool">
         <div class="proj-visual v-bot" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="52" cy="28" r="44" fill="rgba(255,255,255,.06)"/><circle cx="356" cy="128" r="54" fill="rgba(255,255,255,.06)"/><rect x="118" y="30" width="128" height="52" rx="16" fill="rgba(255,255,255,.92)"/><path d="M146 82l-4 20 26-20z" fill="rgba(255,255,255,.92)"/><circle cx="152" cy="56" r="6" fill="#1d7ab8"/><circle cx="182" cy="56" r="6" fill="#1d7ab8"/><circle cx="212" cy="56" r="6" fill="#1d7ab8"/><rect x="196" y="86" width="104" height="42" rx="14" fill="#7ee2a8"/><path d="M272 128l6 16-24-16z" fill="#7ee2a8"/><path d="M216 107h64" stroke="#0b2e1a" stroke-width="6" stroke-linecap="round"/></svg></div>
         <div class="proj-top"><span class="proj-badge">BB</span><h3>Bubu Auto Reply</h3><span class="cat">Bot</span></div>
         <p>A Telegram auto-reply bot that answers messages automatically.</p>
         <div class="tags"><span>Telegram Bot</span><span>Automation</span></div>
-        <div class="proj-links"><a class="proj-link" href="https://t.me/BlackHunter404x" target="_blank" rel="noopener">Telegram &rarr;</a><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">GitHub</a></div>
+        <div class="proj-links"><a class="proj-link" href="https://t.me/BlackHunter404x" target="_blank" rel="noopener noreferrer">Telegram &rarr;</a><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </article>
     </div>
   </div>
@@ -467,19 +526,19 @@ footer{align-items:center}
       <div class="sec-head"><span class="no">05</span><h2>Get in touch</h2></div>
       <p>Want to talk about a website, an app or a project? Message me on any of these — I usually reply quickly.</p>
       <div class="socials">
-        <a class="social" href="https://www.facebook.com/blackhunter404x" target="_blank" rel="noopener">
+        <a class="social" href="https://www.facebook.com/blackhunter404x" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
           <span><b>Facebook</b><small>facebook.com/blackhunter404x</small></span><span class="arrow">&rarr;</span>
         </a>
-        <a class="social" href="https://www.linkedin.com/in/md-al-amin-hasan-anik-026bab454" target="_blank" rel="noopener">
+        <a class="social" href="https://www.linkedin.com/in/md-al-amin-hasan-anik-026bab454" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M6.9 8.6H4V20h2.9V8.6zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.9c0-1.2.5-2 1.8-2 1.2 0 1.7.8 1.7 2V20H20v-6.6z"/></svg>
           <span><b>LinkedIn</b><small>MD Al Amin Hasan Anik</small></span><span class="arrow">&rarr;</span>
         </a>
-        <a class="social" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">
+        <a class="social" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-2.8 17.6c.4.1.6-.2.6-.4v-1.5c-2.5.5-3-1.2-3-1.2-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-2-.2-4-1-4-4.4 0-1 .3-1.8.9-2.4-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.4.9a8.3 8.3 0 0 1 4.4 0c1.7-1.1 2.4-.9 2.4-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.4 0 3.4-2 4.2-4 4.4.3.3.6.8.6 1.7v2.5c0 .2.2.5.6.4A9 9 0 0 0 12 3z"/></svg>
           <span><b>GitHub</b><small>github.com/BlackHunter404x</small></span><span class="arrow">&rarr;</span>
         </a>
-        <a class="social" href="https://t.me/BlackHunter404x" target="_blank" rel="noopener">
+        <a class="social" href="https://t.me/BlackHunter404x" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.1 12.9 2.6 11.5c-1-.3-1-1 .2-1.4L20.5 3.3c.8-.3 1.5.2 1.4 1.1z"/></svg>
           <span><b>Telegram</b><small>@BlackHunter404x</small></span><span class="arrow">&rarr;</span>
         </a>
@@ -487,8 +546,8 @@ footer{align-items:center}
       <div class="copy-row">
         <code id="emailText">itzalamin160@gmail.com</code>
         <button class="copy-btn" type="button" id="copyBtn">Copy email</button>
-        <a class="btn" href="mailto:itzalamin160@gmail.com" style="background:transparent;color:var(--dark-ink);border-color:#26382a">Send email</a>
-        <a class="btn" href="MD-Al-Amin-Hasan-Anik-CV.pdf" download style="background:transparent;color:var(--dark-ink);border-color:#26382a"><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download CV</a>
+        <a class="btn btn-ghost-dark" href="mailto:itzalamin160@gmail.com">Send email</a>
+        <a class="btn btn-ghost-dark" href="MD-Al-Amin-Hasan-Anik-CV.pdf" download><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download CV</a>
       </div>
 
       <form class="contact-form" id="contactForm" novalidate>
@@ -497,11 +556,11 @@ footer{align-items:center}
         <div class="form-grid">
           <div class="field">
             <label for="cfName">Your name *</label>
-            <input id="cfName" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+            <input id="cfName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your full name" required>
           </div>
           <div class="field">
             <label for="cfContact">Your email or phone</label>
-            <input id="cfContact" name="contact" type="text" autocomplete="email" placeholder="So I can reply to you">
+            <input id="cfContact" name="contact" type="text" autocomplete="email" maxlength="120" spellcheck="false" placeholder="So I can reply to you">
           </div>
           <div class="field full">
             <label for="cfTopic">Topic</label>
@@ -515,7 +574,39 @@ footer{align-items:center}
           </div>
           <div class="field full">
             <label for="cfMessage">Your message *</label>
-            <textarea id="cfMessage" name="message" placeholder="Hi Anik, I want to talk about..." required></textarea>
+            <textarea id="cfMessage" name="message" maxlength="2000" placeholder="Hi Anik, I want to talk about..." required></textarea>
+          </div>
+          <!-- honeypot: hidden from people, bots that fill every field give themselves away -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="cfWebsite">Leave this field empty</label>
+            <input id="cfWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field full">
+            <span class="verify-label" id="verifyLabel">Security check *</span>
+            <div class="verify-row" role="group" aria-labelledby="verifyLabel">
+              <label class="robot-check" id="robotCheck">
+                <input type="checkbox" id="cfRobot" name="not-a-robot">
+                <span class="robot-box" aria-hidden="true">
+                  <span class="robot-spinner"></span>
+                  <svg class="robot-tick" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg>
+                </span>
+                <span class="robot-text">I&rsquo;m not a robot</span>
+                <span class="robot-brand" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+                  <small id="robotState">Security<br>check</small>
+                </span>
+              </label>
+              <div class="math-check">
+                <label for="cfMath">Quick question: <b id="mathQuestion">…</b></label>
+                <div class="math-row">
+                  <input id="cfMath" name="math-answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" spellcheck="false" placeholder="Answer" aria-describedby="mathHint">
+                  <button class="math-refresh" type="button" id="mathRefresh" aria-label="Get a new question" title="New question">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4.5h-4.5"/></svg>
+                  </button>
+                </div>
+                <small id="mathHint">This keeps spam bots away.</small>
+              </div>
+            </div>
           </div>
         </div>
         <div class="form-actions">
@@ -536,6 +627,7 @@ footer{align-items:center}
 
 
 <script>
+'use strict';
 (function(){
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -555,7 +647,9 @@ footer{align-items:center}
   // visitor counter (counted on this device only)
   var visits = 1;
   try {
-    visits = (parseInt(window.localStorage.getItem('anik-portfolio-visits'), 10) || 0) + 1;
+    var stored = parseInt(window.localStorage.getItem('anik-portfolio-visits'), 10);
+    if (!isFinite(stored) || stored < 0) stored = 0;
+    visits = Math.min(stored + 1, 999999);
     window.localStorage.setItem('anik-portfolio-visits', String(visits));
   } catch(e) { visits = 1; }
   document.querySelectorAll('.visit-count').forEach(function(n){ n.textContent = visits; });
@@ -593,7 +687,7 @@ footer{align-items:center}
   // copy email
   var copyBtn = document.getElementById('copyBtn');
   copyBtn.addEventListener('click', function(){
-    var email = document.getElementById('emailText').textContent.trim();
+    var email = 'itzalamin160@gmail.com';
     function done(){ copyBtn.textContent='Copied ✓'; setTimeout(function(){ copyBtn.textContent='Copy email'; },2000); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(email).then(done).catch(done);
@@ -606,11 +700,19 @@ footer{align-items:center}
   // contact form: opens the visitor's email app with the message prefilled
   var form = document.getElementById('contactForm');
   var formStatus = document.getElementById('formStatus');
+  var ALLOWED_TOPICS = ['Website project','Android app project','Cyber security help','Social media / page management','Something else'];
+  function clean(value, max, keepNewlines){
+    var v = String(value == null ? '' : value);
+    v = keepNewlines ? v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+                     : v.replace(/[\u0000-\u001F\u007F]/g, ' ');
+    return v.trim().slice(0, max);
+  }
   function formMessage(){
-    var name = document.getElementById('cfName').value.trim();
-    var contact = document.getElementById('cfContact').value.trim();
+    var name = clean(document.getElementById('cfName').value, 80, false);
+    var contact = clean(document.getElementById('cfContact').value, 120, false);
     var topic = document.getElementById('cfTopic').value;
-    var message = document.getElementById('cfMessage').value.trim();
+    if (ALLOWED_TOPICS.indexOf(topic) === -1) topic = 'Something else';
+    var message = clean(document.getElementById('cfMessage').value, 2000, true);
     if(!name || !message){
       formStatus.textContent = 'Please add your name and a message first.';
       (!name ? document.getElementById('cfName') : document.getElementById('cfMessage')).focus();
@@ -621,10 +723,83 @@ footer{align-items:center}
     if(contact) text += '\n\nYou can reply to me at: ' + contact;
     return {text: text, topic: topic, name: name};
   }
+  // anti-bot checks (client-side only: this static site has no backend,
+  // so there is no server to verify a real reCAPTCHA token with)
+  var formLoadedAt = Date.now();
+  var MIN_FILL_MS = 3000;
+  var robotCheck = document.getElementById('robotCheck');
+  var robotBox = document.getElementById('cfRobot');
+  var robotState = document.getElementById('robotState');
+  var robotVerified = false;
+  var robotTimer = null;
+  robotBox.addEventListener('change', function(){
+    clearTimeout(robotTimer);
+    robotCheck.classList.remove('shake');
+    if(!robotBox.checked){
+      robotVerified = false;
+      robotCheck.classList.remove('verifying', 'verified');
+      robotState.innerHTML = 'Security<br>check';
+      return;
+    }
+    robotCheck.classList.add('verifying');
+    robotState.innerHTML = 'Verifying…';
+    robotTimer = setTimeout(function(){
+      robotVerified = true;
+      robotCheck.classList.remove('verifying');
+      robotCheck.classList.add('verified');
+      robotState.innerHTML = 'Verified';
+    }, reduced ? 60 : 800);
+  });
+
+  // math question captcha, regenerated on demand and after a wrong answer
+  var mathQuestion = document.getElementById('mathQuestion');
+  var mathInput = document.getElementById('cfMath');
+  var mathAnswer = null;
+  function newMathQuestion(){
+    var ops = ['+', '−', '×'];
+    var op = ops[Math.floor(Math.random() * ops.length)];
+    var a, b;
+    if(op === '×'){ a = 2 + Math.floor(Math.random() * 5); b = 2 + Math.floor(Math.random() * 8); mathAnswer = a * b; }
+    else if(op === '−'){ a = 6 + Math.floor(Math.random() * 10); b = 1 + Math.floor(Math.random() * (a - 1)); mathAnswer = a - b; }
+    else { a = 2 + Math.floor(Math.random() * 11); b = 2 + Math.floor(Math.random() * 11); mathAnswer = a + b; }
+    mathQuestion.textContent = a + ' ' + op + ' ' + b + ' = ?';
+    mathInput.value = '';
+  }
+  newMathQuestion();
+  document.getElementById('mathRefresh').addEventListener('click', function(){
+    newMathQuestion();
+    mathInput.focus();
+  });
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    // honeypot: a person never sees this field, so anything in it is a bot.
+    // Pretend it worked and send nothing.
+    if(document.getElementById('cfWebsite').value){
+      formStatus.textContent = 'Your email app should open with the message ready to send.';
+      return;
+    }
+    // bots submit instantly; a person needs a few seconds to fill the form
+    if(Date.now() - formLoadedAt < MIN_FILL_MS){
+      formStatus.textContent = 'Please take a moment to fill in the form, then try again.';
+      return;
+    }
     var m = formMessage();
     if(!m) return;
+    if(!robotVerified){
+      formStatus.textContent = 'Please tick “I’m not a robot” first.';
+      robotCheck.classList.remove('shake');
+      void robotCheck.offsetWidth;
+      robotCheck.classList.add('shake');
+      robotBox.focus();
+      return;
+    }
+    if(parseInt(mathInput.value, 10) !== mathAnswer){
+      formStatus.textContent = 'That answer was not right — here is a new question, please try again.';
+      newMathQuestion();
+      mathInput.focus();
+      return;
+    }
     var a = document.createElement('a');
     a.href = 'mailto:itzalamin160@gmail.com?subject=' +
       encodeURIComponent(m.topic + ' — message from ' + m.name) + '&body=' + encodeURIComponent(m.text);
@@ -632,6 +807,13 @@ footer{align-items:center}
     a.click();
     document.body.removeChild(a);
     formStatus.textContent = 'Your email app should open with the message ready to send.';
+    // fresh checks for the next message
+    newMathQuestion();
+    robotBox.checked = false;
+    robotVerified = false;
+    robotCheck.classList.remove('verifying', 'verified');
+    robotState.innerHTML = 'Security<br>check';
+    formLoadedAt = Date.now();
   });
 
   // reveal on scroll
