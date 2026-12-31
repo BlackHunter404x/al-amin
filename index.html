@@ -11,7 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
+:root,:root[data-theme="light"]{
+  color-scheme:light;
   --bg:#f4f6f3; --surface:#ffffff; --surface2:#e9efe8;
   --ink:#10160f; --muted:#55614f; --line:#d7e0d3;
   --accent:#0e7a3d; --accent-ink:#ffffff; --accent-soft:#dff2e3;
@@ -19,13 +20,22 @@
   --shadow:0 18px 40px rgba(16,40,20,.10);
 }
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
     --bg:#0a0f0b; --surface:#121a13; --surface2:#182218;
     --ink:#eef6ee; --muted:#a7bda9; --line:#263528;
     --accent:#2fbf71; --accent-ink:#06130a; --accent-soft:#16301f;
     --dark:#060a07; --dark-ink:#e8f5e9; --dark-muted:#9db8a2;
     --shadow:0 18px 40px rgba(0,0,0,.45);
   }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0a0f0b; --surface:#121a13; --surface2:#182218;
+  --ink:#eef6ee; --muted:#a7bda9; --line:#263528;
+  --accent:#2fbf71; --accent-ink:#06130a; --accent-soft:#16301f;
+  --dark:#060a07; --dark-ink:#e8f5e9; --dark-muted:#9db8a2;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -143,6 +153,87 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
 .hero-socials a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface)}
 .hero-socials a:hover{border-color:var(--accent);color:var(--accent)}
 .hero-socials svg{width:18px;height:18px;fill:currentColor}
+
+/* theme toggle */
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+@media(max-width:640px){.theme-toggle span{display:none}.theme-toggle{padding:8px 11px}}
+@media(max-width:560px){.brand small{display:none}.brand{font-size:14.5px}}
+@media(max-width:430px){.nav-links .nav-cta{display:none}}
+
+/* profile / avatar */
+.hero-side{display:grid;gap:18px;min-width:0}
+.profile-card{display:flex;align-items:center;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.avatar{width:118px;height:118px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;color:#eafff1;background:radial-gradient(circle at 30% 25%,#2fbf71 0,#0e7a3d 45%,#072b16 100%);border:4px solid var(--accent-soft);outline:2px dashed var(--accent);outline-offset:5px}
+.avatar::after{content:"";position:absolute;right:6px;bottom:8px;width:20px;height:20px;border-radius:50%;background:#2fbf71;border:3.5px solid var(--surface)}
+.avatar .initials{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:36px;letter-spacing:1px;line-height:1}
+.avatar .code-mark{font-family:"JetBrains Mono",monospace;font-size:13px;color:#b9f4cd;margin-top:5px}
+.profile-info{min-width:0}
+.profile-name{font-size:22px;font-weight:800;line-height:1.3}
+.profile-info p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
+.profile-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.profile-tags span{background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px}
+@media(max-width:480px){.profile-card{flex-direction:column;text-align:center}.profile-tags{justify-content:center}}
+@media(max-width:640px){.codecard pre{font-size:12px;padding:16px;white-space:pre-wrap;word-break:break-word}}
+
+/* buttons with icons */
+.btn svg{width:19px;height:19px;flex:none}
+.btn .fill-icon{fill:currentColor}
+.btn .stroke-icon{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.card .btn{margin-top:18px}
+
+/* skill bars */
+.skill-bars{margin-top:20px;display:grid;gap:14px}
+.bar-head{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14.5px;margin-bottom:5px}
+.bar-head span:last-child{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:13.5px}
+.bar{height:9px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#35c26e);border-radius:inherit;transition:width 1.1s ease}
+.reveal.in .bar i{width:var(--w)}
+
+/* project visuals + links */
+.proj-visual{height:152px;border-radius:14px;overflow:hidden;margin-bottom:8px}
+.proj-visual svg{width:100%;height:100%;display:block}
+.v-study{background:linear-gradient(135deg,#0b2e1a,#0e7a3d)}
+.v-record{background:linear-gradient(135deg,#101820,#274b63)}
+.v-recnova{background:linear-gradient(135deg,#1c1030,#4b2a7a)}
+.v-qr{background:linear-gradient(135deg,#062a2a,#0e7a6d)}
+.v-game{background:linear-gradient(180deg,#0a1a2e,#14532d)}
+.v-bot{background:linear-gradient(135deg,#0b2a3a,#1d7ab8)}
+.proj-links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.proj-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:14.5px;color:var(--accent);background:var(--accent-soft);padding:8px 16px;border-radius:999px}
+.proj-link:hover{outline:1.5px solid var(--accent)}
+.proj-link svg{width:16px;height:16px;fill:currentColor}
+
+/* contact form */
+.contact-form{margin-top:28px;background:#101c11;border:1px solid #26382a;border-radius:18px;padding:clamp(20px,3.5vw,28px)}
+.contact-form h3{margin:0 0 4px;font-size:21px;color:var(--dark-ink)}
+.contact-form .form-intro{margin:0 0 18px;color:var(--dark-muted);font-size:15.5px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:14.5px;color:var(--dark-ink)}
+.field input,.field select,.field textarea{width:100%;background:#0a130b;border:1.5px solid #2b4230;color:var(--dark-ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;min-height:50px}
+.field textarea{min-height:112px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #2fbf71;outline-offset:2px;border-color:#2fbf71}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.form-status{margin:12px 0 0;color:#ffd479;font-weight:700;font-size:14.5px;min-height:1.4em}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+/* visitor counter */
+footer{align-items:center}
+.visit-counter{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--surface2);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+.visit-counter b{color:var(--accent)}
+
+@media print{
+  nav,.filters,.contact-form,.btns,.hero-socials,.theme-toggle,.copy-row{display:none!important}
+  body{background:#fff;color:#000}
+  section{padding:18px 0}
+  .card,.profile-card{box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -158,6 +249,11 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#journey">Journey</a>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false" aria-label="Switch between dark and light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
       <a class="nav-cta" href="#contact">Contact</a>
     </div>
   </div>
@@ -172,6 +268,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
       <p class="lede">I build websites, Android apps and digital tools from Chattogram, Bangladesh. Alongside programming, I work in cyber security and social media — turning small ideas into usable products is what I do.</p>
       <div class="btns">
         <a class="btn primary" href="#projects">View my projects</a>
+        <button class="btn download-cv" type="button"><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download CV</button>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
       <div class="hero-socials">
@@ -183,6 +280,20 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
         <div><b>6+</b> Projects built</div>
         <div><b>Chattogram</b> Current city</div>
         <div><b>Sherpur</b> Home district</div>
+        <div><b class="visit-count">1</b> Visits on this device</div>
+      </div>
+    </div>
+    <div class="hero-side">
+    <!-- Profile photo area: swap the .avatar monogram below for an <img> when a photo is ready -->
+    <div class="profile-card">
+      <div class="avatar" role="img" aria-label="Monogram avatar with the initials A H for Al Amin Hasan Anik">
+        <div><div class="initials">AH</div><div class="code-mark">&lt;/&gt;</div></div>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name">MD Al Amin Hasan Anik</div>
+        <p>Web Developer · App Developer · Cyber Security Expert</p>
+        <p>Chattogram, Bangladesh</p>
+        <div class="profile-tags"><span>Python</span><span>CSS</span><span>Android</span><span>Security</span></div>
       </div>
     </div>
     <div class="codecard" aria-label="Profile card">
@@ -199,6 +310,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
   openToWork: <span class="k">true</span>
 };</pre>
     </div>
+    </div>
   </div>
 </header>
 
@@ -211,6 +323,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
       <div class="card">
         <h3>What I do</h3>
         <p>From websites and Android apps to a Telegram bot, a screen recorder and a 3D game — every project starts from a real need or simple curiosity. I also have experience in ethical hacking, cyber security and social media management.</p>
+        <button class="btn primary download-cv" type="button"><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download my CV</button>
       </div>
       <div class="card">
         <div class="fact"><span>Full name</span><b>MD Al Amin Hasan Anik</b></div>
@@ -218,6 +331,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
         <div class="fact"><span>Current city</span><b>Chattogram</b></div>
         <div class="fact"><span>Home district</span><b>Sherpur, Mymensingh</b></div>
         <div class="fact"><span>Organization</span><b>Assistant Organizational Secretary, CBF</b></div>
+        <div class="fact"><span>Email</span><b>itzalamin160@gmail.com</b></div>
       </div>
     </div>
   </div>
@@ -233,18 +347,34 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
         <h3>Development</h3>
         <p>From websites to Android apps — I take products the whole way, from idea to a finished release.</p>
         <div class="chips"><span class="chip">Web Development</span><span class="chip">App Development</span><span class="chip">Python</span><span class="chip">CSS</span><span class="chip">Programming</span></div>
+        <div class="skill-bars">
+          <div><div class="bar-head"><span>Web Development</span><span>90%</span></div><div class="bar" role="img" aria-label="Web Development level 90 percent"><i style="--w:90%"></i></div></div>
+          <div><div class="bar-head"><span>CSS</span><span>90%</span></div><div class="bar" role="img" aria-label="CSS level 90 percent"><i style="--w:90%"></i></div></div>
+          <div><div class="bar-head"><span>App Development</span><span>85%</span></div><div class="bar" role="img" aria-label="App Development level 85 percent"><i style="--w:85%"></i></div></div>
+          <div><div class="bar-head"><span>Python</span><span>80%</span></div><div class="bar" role="img" aria-label="Python level 80 percent"><i style="--w:80%"></i></div></div>
+        </div>
       </div>
       <div class="card">
         <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <h3>Cyber Security</h3>
         <p>Account and system security — spotting risks and putting the right protections in place.</p>
         <div class="chips"><span class="chip">Ethical Hacking</span><span class="chip">Cyber Security</span><span class="chip">Account Safety</span></div>
+        <div class="skill-bars">
+          <div><div class="bar-head"><span>Account Safety</span><span>90%</span></div><div class="bar" role="img" aria-label="Account Safety level 90 percent"><i style="--w:90%"></i></div></div>
+          <div><div class="bar-head"><span>Cyber Security</span><span>88%</span></div><div class="bar" role="img" aria-label="Cyber Security level 88 percent"><i style="--w:88%"></i></div></div>
+          <div><div class="bar-head"><span>Ethical Hacking</span><span>85%</span></div><div class="bar" role="img" aria-label="Ethical Hacking level 85 percent"><i style="--w:85%"></i></div></div>
+        </div>
       </div>
       <div class="card">
         <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.6 6.8-3.2M8.6 13.4l6.8 3.2"/></svg></div>
         <h3>Social Media</h3>
         <p>Real experience in community moderation and page management — I help run a large student community every day.</p>
         <div class="chips"><span class="chip">Social Media Expert</span><span class="chip">Community Moderation</span><span class="chip">Page Management</span></div>
+        <div class="skill-bars">
+          <div><div class="bar-head"><span>Community Moderation</span><span>95%</span></div><div class="bar" role="img" aria-label="Community Moderation level 95 percent"><i style="--w:95%"></i></div></div>
+          <div><div class="bar-head"><span>Social Media</span><span>92%</span></div><div class="bar" role="img" aria-label="Social Media level 92 percent"><i style="--w:92%"></i></div></div>
+          <div><div class="bar-head"><span>Page Management</span><span>88%</span></div><div class="bar" role="img" aria-label="Page Management level 88 percent"><i style="--w:88%"></i></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -262,34 +392,46 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
     </div>
     <div class="proj-grid" id="projGrid">
       <article class="card proj" data-cat="app">
+        <div class="proj-visual v-study" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="52" cy="30" r="44" fill="rgba(255,255,255,.08)"/><circle cx="362" cy="126" r="58" fill="rgba(255,255,255,.07)"/><path d="M128 112c22-10 48-10 72 2 24-12 50-12 72-2v-58c-22-10-48-10-72 2-24-12-50-12-72-2z" fill="rgba(255,255,255,.14)" stroke="#b9f4cd" stroke-width="3" stroke-linejoin="round"/><path d="M200 56v58" stroke="#b9f4cd" stroke-width="3"/><circle cx="200" cy="52" r="34" fill="#0b2e1a" stroke="#ffd479" stroke-width="5"/><path d="M200 52V34M200 52l13 8" stroke="#ffd479" stroke-width="5" stroke-linecap="round"/><path d="M146 72c14-5 28-5 40 0M214 72c12-5 26-5 40 0M146 90c14-5 28-5 40 0M214 90c12-5 26-5 40 0" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round"/></svg></div>
         <div class="proj-top"><span class="proj-badge">SF</span><h3>StudyForce</h3><span class="cat">App</span></div>
         <p>An Android app for staying focused while studying — with a focus timer and distraction-reduction features. v3.1.2 is publicly released.</p>
         <div class="tags"><span>Android</span><span>Focus</span><span>Study</span></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x/StudyForce-App/releases/tag/v3.1.2" target="_blank" rel="noopener">Download v3.1.2 &rarr;</a><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">GitHub</a></div>
       </article>
       <article class="card proj" data-cat="app">
+        <div class="proj-visual v-record" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="66" cy="120" r="52" fill="rgba(255,255,255,.06)"/><circle cx="348" cy="26" r="42" fill="rgba(255,255,255,.06)"/><rect x="162" y="16" width="76" height="120" rx="15" fill="rgba(255,255,255,.10)" stroke="#cfe6f5" stroke-width="3"/><rect x="186" y="24" width="28" height="5" rx="2.5" fill="#cfe6f5"/><circle cx="200" cy="70" r="21" fill="none" stroke="#ff5f57" stroke-width="5"/><circle cx="200" cy="70" r="9" fill="#ff5f57"/><path d="M178 112h44" stroke="rgba(255,255,255,.6)" stroke-width="5" stroke-linecap="round"/><path d="M120 52h-26M120 76h-38M120 100h-26M280 52h26M280 76h38M280 100h26" stroke="#7ee2a8" stroke-width="5" stroke-linecap="round" opacity=".75"/></svg></div>
         <div class="proj-top"><span class="proj-badge">SN</span><h3>ScreenNova</h3><span class="cat">App</span></div>
         <p>A screen recorder app (v6.0.1) built for light, fast recording, with a publicly available installer.</p>
         <div class="tags"><span>Screen Recorder</span><span>v6.0.1</span></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>
       </article>
       <article class="card proj" data-cat="app">
+        <div class="proj-visual v-recnova" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="352" cy="118" r="56" fill="rgba(255,255,255,.06)"/><circle cx="44" cy="30" r="40" fill="rgba(255,255,255,.06)"/><g fill="#c9a7ff"><rect x="104" y="62" width="11" height="28" rx="5.5"/><rect x="128" y="48" width="11" height="56" rx="5.5"/><rect x="152" y="34" width="11" height="84" rx="5.5"/><rect x="176" y="52" width="11" height="48" rx="5.5" fill="#ffd479"/><rect x="200" y="24" width="11" height="104" rx="5.5"/><rect x="224" y="44" width="11" height="64" rx="5.5"/><rect x="248" y="58" width="11" height="36" rx="5.5" fill="#7ee2a8"/><rect x="272" y="68" width="11" height="16" rx="5.5"/></g><path d="M92 126h216" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/></svg></div>
         <div class="proj-top"><span class="proj-badge">RN</span><h3>RecNova</h3><span class="cat">App</span></div>
         <p>A recording-focused Android app, built through an automated GitHub Actions pipeline.</p>
         <div class="tags"><span>Android</span><span>CI Build</span></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>
       </article>
       <article class="card proj" data-cat="app">
+        <div class="proj-visual v-qr" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="58" cy="126" r="50" fill="rgba(255,255,255,.06)"/><circle cx="350" cy="24" r="44" fill="rgba(255,255,255,.06)"/><rect x="146" y="22" width="108" height="108" rx="14" fill="#f4fff8"/><g fill="#0b2e2a"><rect x="160" y="36" width="28" height="28"/><rect x="212" y="36" width="28" height="28"/><rect x="160" y="88" width="28" height="28"/><rect x="198" y="44" width="10" height="10"/><rect x="198" y="66" width="10" height="10"/><rect x="220" y="76" width="10" height="10"/><rect x="198" y="88" width="10" height="10"/><rect x="220" y="98" width="10" height="10"/><rect x="176" y="76" width="10" height="10"/></g><g fill="#f4fff8"><rect x="167" y="43" width="14" height="14"/><rect x="219" y="43" width="14" height="14"/><rect x="167" y="95" width="14" height="14"/></g><g fill="#0e7a3d"><rect x="171" y="47" width="6" height="6"/><rect x="223" y="47" width="6" height="6"/><rect x="171" y="99" width="6" height="6"/></g><path d="M128 40v-12h16M256 28h16v12M272 112v12h-16M144 124h-16v-12" fill="none" stroke="#ffd479" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="proj-top"><span class="proj-badge">QR</span><h3>QR-Nova</h3><span class="cat">App</span></div>
         <p>An Android app for scanning and creating QR codes — simple interface, fast scanning.</p>
         <div class="tags"><span>Android</span><span>QR</span></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>
       </article>
       <article class="card proj" data-cat="game">
+        <div class="proj-visual v-game" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="326" cy="38" r="21" fill="#ffd479"/><circle cx="318" cy="32" r="18" fill="#0d2138"/><g fill="#e8f5e9"><circle cx="52" cy="30" r="2.4"/><circle cx="112" cy="20" r="2"/><circle cx="176" cy="34" r="2.4"/><circle cx="240" cy="18" r="2"/><circle cx="86" cy="54" r="1.8"/></g><path d="M0 118 92 52l58 44 70-62 84 66 96-48v100H0z" fill="#0e3a22"/><path d="M0 132 110 82l76 36 92-44 122 42v36H0z" fill="#14532d"/><g fill="#072b16"><path d="M66 128l13-34 13 34z"/><path d="M292 130l13-36 13 36z"/><path d="M330 134l10-26 10 26z"/></g><path d="M150 140c26-8 52 6 78-2 20-6 40 2 58 0" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg></div>
         <div class="proj-top"><span class="proj-badge">3D</span><h3>Black Hunter Survival</h3><span class="cat">Game</span></div>
         <p>A single-player 3D survival game — jungle, lake and river; hunt and build by day, face zombie attacks at night. Optimized to run smoothly even on low-end phones.</p>
         <div class="tags"><span>3D Game</span><span>Android</span><span>Offline</span></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>
       </article>
       <article class="card proj" data-cat="tool">
+        <div class="proj-visual v-bot" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="52" cy="28" r="44" fill="rgba(255,255,255,.06)"/><circle cx="356" cy="128" r="54" fill="rgba(255,255,255,.06)"/><rect x="118" y="30" width="128" height="52" rx="16" fill="rgba(255,255,255,.92)"/><path d="M146 82l-4 20 26-20z" fill="rgba(255,255,255,.92)"/><circle cx="152" cy="56" r="6" fill="#1d7ab8"/><circle cx="182" cy="56" r="6" fill="#1d7ab8"/><circle cx="212" cy="56" r="6" fill="#1d7ab8"/><rect x="196" y="86" width="104" height="42" rx="14" fill="#7ee2a8"/><path d="M272 128l6 16-24-16z" fill="#7ee2a8"/><path d="M216 107h64" stroke="#0b2e1a" stroke-width="6" stroke-linecap="round"/></svg></div>
         <div class="proj-top"><span class="proj-badge">BB</span><h3>Bubu Auto Reply</h3><span class="cat">Bot</span></div>
         <p>A Telegram auto-reply bot that answers messages automatically.</p>
         <div class="tags"><span>Telegram Bot</span><span>Automation</span></div>
+        <div class="proj-links"><a class="proj-link" href="https://t.me/BlackHunter404x" target="_blank" rel="noopener">Telegram &rarr;</a><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">GitHub</a></div>
       </article>
     </div>
   </div>
@@ -346,7 +488,41 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
         <code id="emailText">itzalamin160@gmail.com</code>
         <button class="copy-btn" type="button" id="copyBtn">Copy email</button>
         <a class="btn" href="mailto:itzalamin160@gmail.com" style="background:transparent;color:var(--dark-ink);border-color:#26382a">Send email</a>
+        <button class="btn download-cv" type="button" style="background:transparent;color:var(--dark-ink);border-color:#26382a"><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download CV</button>
       </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <h3>Send me a message</h3>
+        <p class="form-intro">Fill this in and send it to my email — your message will open ready to send in your email app, nothing is stored here.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfName">Your name *</label>
+            <input id="cfName" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="cfContact">Your email or phone</label>
+            <input id="cfContact" name="contact" type="text" autocomplete="email" placeholder="So I can reply to you">
+          </div>
+          <div class="field full">
+            <label for="cfTopic">Topic</label>
+            <select id="cfTopic" name="topic">
+              <option>Website project</option>
+              <option>Android app project</option>
+              <option>Cyber security help</option>
+              <option>Social media / page management</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="cfMessage">Your message *</label>
+            <textarea id="cfMessage" name="message" placeholder="Hi Anik, I want to talk about..." required></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit" id="sendEmail">Send via Email</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -354,12 +530,35 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
 
 <footer class="wrap">
   <span>&copy; <span id="year"></span> MD Al Amin Hasan Anik — All rights reserved</span>
+  <span class="visit-counter">Visits on this device: <b class="visit-count">1</b></span>
   <span class="mono">Chattogram · Bangladesh</span>
 </footer>
+
 
 <script>
 (function(){
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // dark / light toggle (starts from the system setting)
+  var themeToggle = document.getElementById('themeToggle');
+  var themeLabel = document.getElementById('themeLabel');
+  function setTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    themeToggle.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    themeLabel.textContent = t === 'dark' ? 'Light' : 'Dark';
+  }
+  setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  themeToggle.addEventListener('click', function(){
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // visitor counter (counted on this device only)
+  var visits = 1;
+  try {
+    visits = (parseInt(window.localStorage.getItem('anik-portfolio-visits'), 10) || 0) + 1;
+    window.localStorage.setItem('anik-portfolio-visits', String(visits));
+  } catch(e) { visits = 1; }
+  document.querySelectorAll('.visit-count').forEach(function(n){ n.textContent = visits; });
 
   // rotating role
   var roles = ['Web Developer','App Developer','Cyber Security Expert','Ethical Hacker','Social Media Expert'];
@@ -402,6 +601,86 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
       var ta=document.createElement('textarea'); ta.value=email; document.body.appendChild(ta);
       ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done();
     }
+  });
+
+  // Download CV: builds a printable CV file from the portfolio content
+  function downloadCV(){
+    var cv = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<title>CV — MD Al Amin Hasan Anik</title><style>' +
+      'body{font-family:Arial,Helvetica,sans-serif;color:#14201a;max-width:800px;margin:40px auto;padding:0 24px;line-height:1.6}' +
+      'h1{margin:0;font-size:32px}h2{color:#0e7a3d;border-bottom:2px solid #dff2e3;padding-bottom:5px;margin-top:30px;font-size:20px}' +
+      '.role{color:#0e7a3d;font-weight:bold;font-size:17px;margin:4px 0}.contact{color:#44554a;font-size:14.5px}' +
+      'ul{padding-left:20px}li{margin:5px 0}a{color:#0e7a3d}@media print{body{margin:0}}' +
+      '</style></head><body>' +
+      '<h1>MD Al Amin Hasan Anik</h1>' +
+      '<p class="role">Web Developer | App Developer | Cyber Security Expert | Ethical Hacker | Social Media Expert</p>' +
+      '<p class="contact">Chattogram, Bangladesh (home district: Sherpur, Mymensingh)<br>' +
+      'Email: itzalamin160@gmail.com<br>' +
+      'Facebook: facebook.com/blackhunter404x &middot; LinkedIn: MD Al Amin Hasan Anik<br>' +
+      'GitHub: github.com/BlackHunter404x &middot; Telegram: @BlackHunter404x</p>' +
+      '<h2>Summary</h2><p>I build websites, Android apps and digital tools from Chattogram, Bangladesh. ' +
+      'Alongside programming, I work in cyber security and social media — turning small ideas into usable products is what I do. ' +
+      'I am studying Civil Engineering at Chattogram Polytechnic Institute (CPI) and taught myself programming.</p>' +
+      '<h2>Skills</h2><ul>' +
+      '<li><b>Development:</b> Web Development (90%), CSS (90%), App Development (85%), Python (80%), Programming</li>' +
+      '<li><b>Cyber Security:</b> Account Safety (90%), Cyber Security (88%), Ethical Hacking (85%)</li>' +
+      '<li><b>Social Media:</b> Community Moderation (95%), Social Media (92%), Page Management (88%)</li></ul>' +
+      '<h2>Projects</h2><ul>' +
+      '<li><b>StudyForce</b> — Android study-focus app with a focus timer and distraction-reduction features. v3.1.2 publicly released: github.com/BlackHunter404x/StudyForce-App/releases/tag/v3.1.2</li>' +
+      '<li><b>ScreenNova</b> — Screen recorder app (v6.0.1) built for light, fast recording.</li>' +
+      '<li><b>RecNova</b> — Recording-focused Android app, built through an automated GitHub Actions pipeline.</li>' +
+      '<li><b>QR-Nova</b> — Android app for scanning and creating QR codes.</li>' +
+      '<li><b>Black Hunter Survival</b> — Single-player 3D survival game (jungle, lake and river; hunt and build by day, zombie attacks at night), optimized for low-end phones.</li>' +
+      '<li><b>Bubu Auto Reply</b> — Telegram auto-reply bot that answers messages automatically.</li></ul>' +
+      '<h2>Education &amp; Involvement</h2><ul>' +
+      '<li><b>Chattogram Polytechnic Institute (CPI)</b> — Diploma in Civil Engineering (present). Moderator and page editor for the Polytechnic Notice student community.</li>' +
+      '<li><b>Chattogram Blood Foundation (CBF)</b> — Assistant Organizational Secretary, central executive committee (present).</li>' +
+      '<li><b>SSC, Science Group (2024)</b> — Rowha H.A Molla Academy, Sherpur.</li></ul>' +
+      '</body></html>';
+    var blob = new Blob([cv], {type: 'text/html;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'MD-Al-Amin-Hasan-Anik-CV.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+  document.querySelectorAll('.download-cv').forEach(function(b){
+    b.addEventListener('click', downloadCV);
+  });
+
+  // contact form: opens the visitor's email app with the message prefilled
+  var form = document.getElementById('contactForm');
+  var formStatus = document.getElementById('formStatus');
+  function formMessage(){
+    var name = document.getElementById('cfName').value.trim();
+    var contact = document.getElementById('cfContact').value.trim();
+    var topic = document.getElementById('cfTopic').value;
+    var message = document.getElementById('cfMessage').value.trim();
+    if(!name || !message){
+      formStatus.textContent = 'Please add your name and a message first.';
+      (!name ? document.getElementById('cfName') : document.getElementById('cfMessage')).focus();
+      return null;
+    }
+    formStatus.textContent = '';
+    var text = 'Hi Anik, I am ' + name + '.\nTopic: ' + topic + '\n\n' + message;
+    if(contact) text += '\n\nYou can reply to me at: ' + contact;
+    return {text: text, topic: topic, name: name};
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var m = formMessage();
+    if(!m) return;
+    var a = document.createElement('a');
+    a.href = 'mailto:itzalamin160@gmail.com?subject=' +
+      encodeURIComponent(m.topic + ' — message from ' + m.name) + '&body=' + encodeURIComponent(m.text);
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    formStatus.textContent = 'Your email app should open with the message ready to send.';
   });
 
   // reveal on scroll
