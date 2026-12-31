@@ -268,7 +268,7 @@ footer{align-items:center}
       <p class="lede">I build websites, Android apps and digital tools from Chattogram, Bangladesh. Alongside programming, I work in cyber security and social media — turning small ideas into usable products is what I do.</p>
       <div class="btns">
         <a class="btn primary" href="#projects">View my projects</a>
-        <button class="btn download-cv" type="button"><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download CV</button>
+        <a class="btn" href="MD-Al-Amin-Hasan-Anik-CV.pdf" download><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download CV</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
       <div class="hero-socials">
@@ -323,7 +323,7 @@ footer{align-items:center}
       <div class="card">
         <h3>What I do</h3>
         <p>From websites and Android apps to a Telegram bot, a screen recorder and a 3D game — every project starts from a real need or simple curiosity. I also have experience in ethical hacking, cyber security and social media management.</p>
-        <button class="btn primary download-cv" type="button"><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download my CV</button>
+        <a class="btn primary" href="MD-Al-Amin-Hasan-Anik-CV.pdf" download><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download my CV</a>
       </div>
       <div class="card">
         <div class="fact"><span>Full name</span><b>MD Al Amin Hasan Anik</b></div>
@@ -488,7 +488,7 @@ footer{align-items:center}
         <code id="emailText">itzalamin160@gmail.com</code>
         <button class="copy-btn" type="button" id="copyBtn">Copy email</button>
         <a class="btn" href="mailto:itzalamin160@gmail.com" style="background:transparent;color:var(--dark-ink);border-color:#26382a">Send email</a>
-        <button class="btn download-cv" type="button" style="background:transparent;color:var(--dark-ink);border-color:#26382a"><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download CV</button>
+        <a class="btn" href="MD-Al-Amin-Hasan-Anik-CV.pdf" download style="background:transparent;color:var(--dark-ink);border-color:#26382a"><svg class="stroke-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15 7.5 10.5M4.5 19.5h15"/></svg>Download CV</a>
       </div>
 
       <form class="contact-form" id="contactForm" novalidate>
@@ -601,55 +601,6 @@ footer{align-items:center}
       var ta=document.createElement('textarea'); ta.value=email; document.body.appendChild(ta);
       ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done();
     }
-  });
-
-  // Download CV: builds a printable CV file from the portfolio content
-  function downloadCV(){
-    var cv = '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
-      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<title>CV — MD Al Amin Hasan Anik</title><style>' +
-      'body{font-family:Arial,Helvetica,sans-serif;color:#14201a;max-width:800px;margin:40px auto;padding:0 24px;line-height:1.6}' +
-      'h1{margin:0;font-size:32px}h2{color:#0e7a3d;border-bottom:2px solid #dff2e3;padding-bottom:5px;margin-top:30px;font-size:20px}' +
-      '.role{color:#0e7a3d;font-weight:bold;font-size:17px;margin:4px 0}.contact{color:#44554a;font-size:14.5px}' +
-      'ul{padding-left:20px}li{margin:5px 0}a{color:#0e7a3d}@media print{body{margin:0}}' +
-      '</style></head><body>' +
-      '<h1>MD Al Amin Hasan Anik</h1>' +
-      '<p class="role">Web Developer | App Developer | Cyber Security Expert | Ethical Hacker | Social Media Expert</p>' +
-      '<p class="contact">Chattogram, Bangladesh (home district: Sherpur, Mymensingh)<br>' +
-      'Email: itzalamin160@gmail.com<br>' +
-      'Facebook: facebook.com/blackhunter404x &middot; LinkedIn: MD Al Amin Hasan Anik<br>' +
-      'GitHub: github.com/BlackHunter404x &middot; Telegram: @BlackHunter404x</p>' +
-      '<h2>Summary</h2><p>I build websites, Android apps and digital tools from Chattogram, Bangladesh. ' +
-      'Alongside programming, I work in cyber security and social media — turning small ideas into usable products is what I do. ' +
-      'I am studying Civil Engineering at Chattogram Polytechnic Institute (CPI) and taught myself programming.</p>' +
-      '<h2>Skills</h2><ul>' +
-      '<li><b>Development:</b> Web Development (90%), CSS (90%), App Development (85%), Python (80%), Programming</li>' +
-      '<li><b>Cyber Security:</b> Account Safety (90%), Cyber Security (88%), Ethical Hacking (85%)</li>' +
-      '<li><b>Social Media:</b> Community Moderation (95%), Social Media (92%), Page Management (88%)</li></ul>' +
-      '<h2>Projects</h2><ul>' +
-      '<li><b>StudyForce</b> — Android study-focus app with a focus timer and distraction-reduction features. v3.1.2 publicly released: github.com/BlackHunter404x/StudyForce-App/releases/tag/v3.1.2</li>' +
-      '<li><b>ScreenNova</b> — Screen recorder app (v6.0.1) built for light, fast recording.</li>' +
-      '<li><b>RecNova</b> — Recording-focused Android app, built through an automated GitHub Actions pipeline.</li>' +
-      '<li><b>QR-Nova</b> — Android app for scanning and creating QR codes.</li>' +
-      '<li><b>Black Hunter Survival</b> — Single-player 3D survival game (jungle, lake and river; hunt and build by day, zombie attacks at night), optimized for low-end phones.</li>' +
-      '<li><b>Bubu Auto Reply</b> — Telegram auto-reply bot that answers messages automatically.</li></ul>' +
-      '<h2>Education &amp; Involvement</h2><ul>' +
-      '<li><b>Chattogram Polytechnic Institute (CPI)</b> — Diploma in Civil Engineering (present). Moderator and page editor for the Polytechnic Notice student community.</li>' +
-      '<li><b>Chattogram Blood Foundation (CBF)</b> — Assistant Organizational Secretary, central executive committee (present).</li>' +
-      '<li><b>SSC, Science Group (2024)</b> — Rowha H.A Molla Academy, Sherpur.</li></ul>' +
-      '</body></html>';
-    var blob = new Blob([cv], {type: 'text/html;charset=utf-8'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'MD-Al-Amin-Hasan-Anik-CV.html';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
-  }
-  document.querySelectorAll('.download-cv').forEach(function(b){
-    b.addEventListener('click', downloadCV);
   });
 
   // contact form: opens the visitor's email app with the message prefilled
