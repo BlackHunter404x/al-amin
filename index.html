@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="MD Al Amin Hasan Anik — portfolio of a web developer, app developer and cyber security expert from Chattogram, Bangladesh">
+<link rel="icon" href="data:,">
+<title>MD Al Amin Hasan Anik — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface2:#e9efe8;
+  --ink:#10160f; --muted:#55614f; --line:#d7e0d3;
+  --accent:#0e7a3d; --accent-ink:#ffffff; --accent-soft:#dff2e3;
+  --dark:#0b120c; --dark-ink:#e8f5e9; --dark-muted:#9db8a2;
+  --shadow:0 18px 40px rgba(16,40,20,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a0f0b; --surface:#121a13; --surface2:#182218;
+    --ink:#eef6ee; --muted:#a7bda9; --line:#263528;
+    --accent:#2fbf71; --accent-ink:#06130a; --accent-soft:#16301f;
+    --dark:#060a07; --dark-ink:#e8f5e9; --dark-muted:#9db8a2;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,a{min-height:36px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;padding:10px 20px;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
+.monogram{width:38px;height:38px;border-radius:11px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;flex:none}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.2}
+.nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{text-decoration:none;padding:8px 12px;border-radius:999px;font-weight:600;font-size:15px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--surface2)}
+.nav-cta{background:var(--accent);color:var(--accent-ink)!important}
+@media(max-width:640px){.nav-links a:not(.nav-cta){display:none}}
+
+/* hero */
+.hero{padding:56px 0 44px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-weight:700;padding:6px 14px;border-radius:999px;font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.12;margin:18px 0 6px;font-weight:800;letter-spacing:-1px}
+h1 .en{display:block;font-family:"JetBrains Mono",monospace;font-size:clamp(14px,2.6vw,18px);letter-spacing:3px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.role{font-size:clamp(20px,3.6vw,28px);font-weight:700;color:var(--accent);min-height:1.6em}
+.role .cursor{display:inline-block;width:3px;height:1em;background:var(--accent);vertical-align:-.12em;margin-left:3px;animation:pulse 1s infinite}
+.lede{color:var(--muted);font-size:18px;max-width:34em;margin:12px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);background:var(--surface);font-size:16px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+.meta-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--muted);font-size:15px}
+.meta-row b{color:var(--ink);display:block;font-size:20px;line-height:1.2}
+
+/* code card */
+.codecard{background:var(--dark);color:var(--dark-ink);border-radius:20px;padding:0;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.code-head{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid #22301f}
+.code-head i{width:11px;height:11px;border-radius:50%;display:block}
+.code-head span{margin-left:8px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--dark-muted)}
+.codecard pre{margin:0;padding:20px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.85;overflow-x:auto}
+.k{color:#7ee2a8}.s{color:#ffd479}.p{color:#9db8a2}
+
+/* sections */
+section{padding:44px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.sec-head .no{font-family:"JetBrains Mono",monospace;color:var(--accent);font-weight:700}
+h2{font-size:clamp(26px,4.5vw,36px);margin:0;line-height:1.25;font-weight:800;letter-spacing:-.5px}
+.sec-sub{color:var(--muted);max-width:42em;margin:6px 0 26px;font-size:17px}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin:0 0 8px;font-size:20px}
+.card p{margin:0;color:var(--muted)}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.fact:last-child{border-bottom:0}
+.fact span{color:var(--muted)} .fact b{text-align:right}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.skill-grid{grid-template-columns:1fr}}
+.skill-icon{width:46px;height:46px;border-radius:13px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:14px}
+.skill-icon svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--surface2);border:1px solid var(--line);padding:5px 13px;border-radius:999px;font-size:14.5px;font-weight:600}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font-family:inherit;font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.proj-grid{grid-template-columns:1fr}}
+.proj{display:flex;flex-direction:column;gap:6px}
+.proj[hidden]{display:none}
+.proj-top{display:flex;align-items:center;gap:12px}
+.proj-badge{width:44px;height:44px;border-radius:12px;background:var(--dark);color:#7ee2a8;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;flex:none}
+.proj h3{margin:0;font-size:21px;line-height:1.3}
+.proj .cat{margin-left:auto;font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 11px;border-radius:999px;white-space:nowrap}
+.proj p{color:var(--muted);margin:4px 0 0}
+.proj .tags{margin-top:auto;padding-top:12px;display:flex;gap:7px;flex-wrap:wrap}
+.proj .tags span{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);border:1px solid var(--line);padding:2px 9px;border-radius:6px}
+
+/* journey */
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:26px;display:grid;gap:26px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-35px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl-item .when{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.5px}
+.tl-item h3{margin:2px 0 3px;font-size:20px}
+.tl-item p{margin:0;color:var(--muted);max-width:44em}
+
+/* contact */
+.contact{background:var(--dark);color:var(--dark-ink);border-radius:26px;padding:clamp(28px,5vw,48px);margin-bottom:20px}
+.contact h2{color:var(--dark-ink)}
+.contact p{color:var(--dark-muted);max-width:38em;font-size:17px}
+.socials{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+@media(max-width:640px){.socials{grid-template-columns:1fr}}
+.social{display:flex;align-items:center;gap:14px;background:#131f14;border:1px solid #26382a;border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--dark-ink)}
+.social:hover{border-color:#2fbf71}
+.social svg{width:26px;height:26px;flex:none;fill:#7ee2a8}
+.social b{display:block;line-height:1.3}
+.social small{color:var(--dark-muted);font-family:"JetBrains Mono",monospace;font-size:12.5px;word-break:break-all}
+.social .arrow{margin-left:auto;color:#7ee2a8;font-size:20px}
+.copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.copy-row code{font-family:"JetBrains Mono",monospace;background:#131f14;border:1px solid #26382a;padding:11px 16px;border-radius:12px;font-size:14px;word-break:break-all}
+.copy-btn{background:#2fbf71;color:#06130a;border:0;font-family:inherit;font-weight:700;padding:11px 20px;border-radius:12px;cursor:pointer;font-size:15px}
+footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hero-socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero-socials a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface)}
+.hero-socials a:hover{border-color:var(--accent);color:var(--accent)}
+.hero-socials svg{width:18px;height:18px;fill:currentColor}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <span class="monogram">AH</span>
+      <span>Al Amin Hasan Anik<small>Web &amp; App Developer</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="status"><span class="dot"></span> Open to new projects and work</span>
+      <h1><span class="en">HELLO, I&rsquo;M</span>MD Al Amin<br>Hasan Anik</h1>
+      <div class="role"><span id="typed">Web Developer</span><span class="cursor" aria-hidden="true"></span></div>
+      <p class="lede">I build websites, Android apps and digital tools from Chattogram, Bangladesh. Alongside programming, I work in cyber security and social media — turning small ideas into usable products is what I do.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://www.facebook.com/blackhunter404x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>Facebook</a>
+        <a href="https://www.linkedin.com/in/md-al-amin-hasan-anik-026bab454" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6.9 8.6H4V20h2.9V8.6zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.9c0-1.2.5-2 1.8-2 1.2 0 1.7.8 1.7 2V20H20v-6.6z"/></svg>LinkedIn</a>
+        <a href="https://github.com/BlackHunter404x" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-2.8 17.6c.4.1.6-.2.6-.4v-1.5c-2.5.5-3-1.2-3-1.2-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-2-.2-4-1-4-4.4 0-1 .3-1.8.9-2.4-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.4.9a8.3 8.3 0 0 1 4.4 0c1.7-1.1 2.4-.9 2.4-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.4 0 3.4-2 4.2-4 4.4.3.3.6.8.6 1.7v2.5c0 .2.2.5.6.4A9 9 0 0 0 12 3z"/></svg>GitHub</a>
+      </div>
+      <div class="meta-row">
+        <div><b>6+</b> Projects built</div>
+        <div><b>Chattogram</b> Current city</div>
+        <div><b>Sherpur</b> Home district</div>
+      </div>
+    </div>
+    <div class="codecard" aria-label="Profile card">
+      <div class="code-head"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>anik.js</span></div>
+      <pre><span class="k">const</span> anik = {
+  name: <span class="s">"MD Al Amin Hasan Anik"</span>,
+  role: [<span class="s">"Web Developer"</span>,
+         <span class="s">"App Developer"</span>,
+         <span class="s">"Cyber Security"</span>],
+  stack: [<span class="s">"Python"</span>, <span class="s">"CSS"</span>,
+          <span class="s">"Android"</span>, <span class="s">"Web"</span>],
+  city: <span class="s">"Chattogram, Bangladesh"</span>,
+  studying: <span class="s">"Civil Engineering, CPI"</span>,
+  openToWork: <span class="k">true</span>
+};</pre>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="no">01</span><h2>About me</h2></div>
+    <p class="sec-sub">I&rsquo;m MD Al Amin Hasan Anik. My home district is Sherpur, Mymensingh, and I currently live in Chattogram. While studying Civil Engineering at Chattogram Polytechnic Institute, I taught myself programming and now build websites, apps and games.</p>
+    <div class="about-grid">
+      <div class="card">
+        <h3>What I do</h3>
+        <p>From websites and Android apps to a Telegram bot, a screen recorder and a 3D game — every project starts from a real need or simple curiosity. I also have experience in ethical hacking, cyber security and social media management.</p>
+      </div>
+      <div class="card">
+        <div class="fact"><span>Full name</span><b>MD Al Amin Hasan Anik</b></div>
+        <div class="fact"><span>Education</span><b>Civil Engineering, CPI</b></div>
+        <div class="fact"><span>Current city</span><b>Chattogram</b></div>
+        <div class="fact"><span>Home district</span><b>Sherpur, Mymensingh</b></div>
+        <div class="fact"><span>Organization</span><b>Assistant Organizational Secretary, CBF</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="no">02</span><h2>Skills</h2></div>
+    <p class="sec-sub">I work across three areas — development, security and social media.</p>
+    <div class="skill-grid">
+      <div class="card">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+        <h3>Development</h3>
+        <p>From websites to Android apps — I take products the whole way, from idea to a finished release.</p>
+        <div class="chips"><span class="chip">Web Development</span><span class="chip">App Development</span><span class="chip">Python</span><span class="chip">CSS</span><span class="chip">Programming</span></div>
+      </div>
+      <div class="card">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Cyber Security</h3>
+        <p>Account and system security — spotting risks and putting the right protections in place.</p>
+        <div class="chips"><span class="chip">Ethical Hacking</span><span class="chip">Cyber Security</span><span class="chip">Account Safety</span></div>
+      </div>
+      <div class="card">
+        <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.6 6.8-3.2M8.6 13.4l6.8 3.2"/></svg></div>
+        <h3>Social Media</h3>
+        <p>Real experience in community moderation and page management — I help run a large student community every day.</p>
+        <div class="chips"><span class="chip">Social Media Expert</span><span class="chip">Community Moderation</span><span class="chip">Page Management</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="no">03</span><h2>Projects</h2></div>
+    <p class="sec-sub">A few things I&rsquo;ve built — from a study app to a 3D game.</p>
+    <div class="filters" role="group" aria-label="Project filter">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="app" aria-pressed="false">Apps</button>
+      <button type="button" data-filter="tool" aria-pressed="false">Tools &amp; Bots</button>
+      <button type="button" data-filter="game" aria-pressed="false">Games</button>
+    </div>
+    <div class="proj-grid" id="projGrid">
+      <article class="card proj" data-cat="app">
+        <div class="proj-top"><span class="proj-badge">SF</span><h3>StudyForce</h3><span class="cat">App</span></div>
+        <p>An Android app for staying focused while studying — with a focus timer and distraction-reduction features. v3.1.2 is publicly released.</p>
+        <div class="tags"><span>Android</span><span>Focus</span><span>Study</span></div>
+      </article>
+      <article class="card proj" data-cat="app">
+        <div class="proj-top"><span class="proj-badge">SN</span><h3>ScreenNova</h3><span class="cat">App</span></div>
+        <p>A screen recorder app (v6.0.1) built for light, fast recording, with a publicly available installer.</p>
+        <div class="tags"><span>Screen Recorder</span><span>v6.0.1</span></div>
+      </article>
+      <article class="card proj" data-cat="app">
+        <div class="proj-top"><span class="proj-badge">RN</span><h3>RecNova</h3><span class="cat">App</span></div>
+        <p>A recording-focused Android app, built through an automated GitHub Actions pipeline.</p>
+        <div class="tags"><span>Android</span><span>CI Build</span></div>
+      </article>
+      <article class="card proj" data-cat="app">
+        <div class="proj-top"><span class="proj-badge">QR</span><h3>QR-Nova</h3><span class="cat">App</span></div>
+        <p>An Android app for scanning and creating QR codes — simple interface, fast scanning.</p>
+        <div class="tags"><span>Android</span><span>QR</span></div>
+      </article>
+      <article class="card proj" data-cat="game">
+        <div class="proj-top"><span class="proj-badge">3D</span><h3>Black Hunter Survival</h3><span class="cat">Game</span></div>
+        <p>A single-player 3D survival game — jungle, lake and river; hunt and build by day, face zombie attacks at night. Optimized to run smoothly even on low-end phones.</p>
+        <div class="tags"><span>3D Game</span><span>Android</span><span>Offline</span></div>
+      </article>
+      <article class="card proj" data-cat="tool">
+        <div class="proj-top"><span class="proj-badge">BB</span><h3>Bubu Auto Reply</h3><span class="cat">Bot</span></div>
+        <p>A Telegram auto-reply bot that answers messages automatically.</p>
+        <div class="tags"><span>Telegram Bot</span><span>Automation</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap reveal">
+    <div class="sec-head"><span class="no">04</span><h2>Education &amp; Involvement</h2></div>
+    <p class="sec-sub">Alongside my studies, I&rsquo;m active in community and voluntary work.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="when">Present</span>
+        <h3>Chattogram Polytechnic Institute (CPI)</h3>
+        <p>Studying for a diploma in Civil Engineering. I also serve as a moderator and page editor for the Polytechnic Notice student community.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">Present</span>
+        <h3>Chattogram Blood Foundation (CBF)</h3>
+        <p>Assistant Organizational Secretary on the central executive committee — involved in blood donation and humanitarian work with the organization.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">2024</span>
+        <h3>SSC — Science Group</h3>
+        <p>Completed my SSC in the Science group from Rowha H.A Molla Academy, Sherpur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="contact">
+      <div class="sec-head"><span class="no">05</span><h2>Get in touch</h2></div>
+      <p>Want to talk about a website, an app or a project? Message me on any of these — I usually reply quickly.</p>
+      <div class="socials">
+        <a class="social" href="https://www.facebook.com/blackhunter404x" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
+          <span><b>Facebook</b><small>facebook.com/blackhunter404x</small></span><span class="arrow">&rarr;</span>
+        </a>
+        <a class="social" href="https://www.linkedin.com/in/md-al-amin-hasan-anik-026bab454" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M6.9 8.6H4V20h2.9V8.6zM5.4 7.3a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM20 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.4.8-2.9 1.5V8.6H10V20h2.9v-5.9c0-1.2.5-2 1.8-2 1.2 0 1.7.8 1.7 2V20H20v-6.6z"/></svg>
+          <span><b>LinkedIn</b><small>MD Al Amin Hasan Anik</small></span><span class="arrow">&rarr;</span>
+        </a>
+        <a class="social" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-2.8 17.6c.4.1.6-.2.6-.4v-1.5c-2.5.5-3-1.2-3-1.2-.4-1-1-1.3-1-1.3-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-2-.2-4-1-4-4.4 0-1 .3-1.8.9-2.4-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.4.9a8.3 8.3 0 0 1 4.4 0c1.7-1.1 2.4-.9 2.4-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.4 0 3.4-2 4.2-4 4.4.3.3.6.8.6 1.7v2.5c0 .2.2.5.6.4A9 9 0 0 0 12 3z"/></svg>
+          <span><b>GitHub</b><small>github.com/BlackHunter404x</small></span><span class="arrow">&rarr;</span>
+        </a>
+        <a class="social" href="https://t.me/BlackHunter404x" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.1 12.9 2.6 11.5c-1-.3-1-1 .2-1.4L20.5 3.3c.8-.3 1.5.2 1.4 1.1z"/></svg>
+          <span><b>Telegram</b><small>@BlackHunter404x</small></span><span class="arrow">&rarr;</span>
+        </a>
+      </div>
+      <div class="copy-row">
+        <code id="emailText">itzalamin160@gmail.com</code>
+        <button class="copy-btn" type="button" id="copyBtn">Copy email</button>
+        <a class="btn" href="mailto:itzalamin160@gmail.com" style="background:transparent;color:var(--dark-ink);border-color:#26382a">Send email</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <span>&copy; <span id="year"></span> MD Al Amin Hasan Anik — All rights reserved</span>
+  <span class="mono">Chattogram · Bangladesh</span>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // rotating role
+  var roles = ['Web Developer','App Developer','Cyber Security Expert','Ethical Hacker','Social Media Expert'];
+  var el = document.getElementById('typed');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced){
+    var ri=0, ci=roles[0].length, deleting=true;
+    function tick(){
+      var word = roles[ri];
+      if(deleting){ ci--; if(ci===0){ deleting=false; ri=(ri+1)%roles.length; } }
+      else { ci++; if(ci===roles[ri].length){ deleting=true; el.textContent=roles[ri]; setTimeout(tick,1600); return; } }
+      el.textContent = roles[ri].slice(0, Math.max(ci,0)) || '\u00a0';
+      setTimeout(tick, deleting?38:75);
+    }
+    setTimeout(tick, 1800);
+  }
+
+  // project filter
+  var btns = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('#projGrid .proj');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var f = b.getAttribute('data-filter');
+      cards.forEach(function(c){
+        c.hidden = !(f==='all' || c.getAttribute('data-cat')===f);
+      });
+    });
+  });
+
+  // copy email
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var email = document.getElementById('emailText').textContent.trim();
+    function done(){ copyBtn.textContent='Copied ✓'; setTimeout(function(){ copyBtn.textContent='Copy email'; },2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done).catch(done);
+    } else {
+      var ta=document.createElement('textarea'); ta.value=email; document.body.appendChild(ta);
+      ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done();
+    }
+  });
+
+  // reveal on scroll
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.08}) : null;
+  document.querySelectorAll('.reveal').forEach(function(n){
+    if(io) io.observe(n); else n.classList.add('in');
+  });
+})();
+</script>
+</body>
+</html>
