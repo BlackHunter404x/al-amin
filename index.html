@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2EhB/DPIN903PBUW18tb0pfkPXUDFl5crXYzgt/qbX0='; style-src 'sha256-ZyjJHWGdJU17FM9bMHZbV9V5QUgv1thjTjITuVzDJAc=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UGkO7Kgb5kL1xNVxiezIDYEf8TMDGCI+jwljKr1tM0o=' 'sha256-3Mcb2rQ7QdQ+STqucUDpl3VeNaobHuzEadi4KhkaB9U='; style-src 'sha256-dYLmppElUx+RwyLy08ZgNNJgNa+HqajbRSW7kX0uA4A=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; media-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
@@ -10,6 +10,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="MD Al Amin Hasan Anik — portfolio of a web developer, app developer and cyber security expert from Chattogram, Bangladesh">
 <link rel="icon" href="data:,">
+<script>(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}try{if(location.hash&&location.hash!=='#top')history.replaceState(null,'','#top');}catch(e){}window.scrollTo(0,0);})();</script>
 <title>MD Al Amin Hasan Anik — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +43,8 @@
   --shadow:0 18px 40px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
+section[id],header[id]{scroll-margin-top:72px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,a{min-height:36px}
@@ -230,6 +232,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:14.5px;display:flex;just
 .proj-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:14.5px;color:var(--accent);background:var(--accent-soft);padding:8px 16px;border-radius:999px}
 .proj-link:hover{outline:1.5px solid var(--accent)}
 .proj-link svg{width:16px;height:16px;fill:currentColor}
+.download-note{font-size:13.5px;color:var(--muted);font-weight:600;align-self:center}
 
 /* contact form */
 .contact-form{margin-top:28px;background:#101c11;border:1px solid #26382a;border-radius:18px;padding:clamp(20px,3.5vw,28px)}
@@ -467,7 +470,7 @@ footer{align-items:center}
         <div class="proj-top"><span class="proj-badge">SF</span><h3>StudyForce</h3><span class="cat">App</span></div>
         <p>An Android app for staying focused while studying — with a focus timer and distraction-reduction features. v3.1.2 is publicly released.</p>
         <div class="tags"><span>Android</span><span>Focus</span><span>Study</span></div>
-        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x/StudyForce-App/releases/tag/v3.1.2" target="_blank" rel="noopener noreferrer">Download v3.1.2 &rarr;</a><a class="proj-link" href="https://github.com/BlackHunter404x" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="proj-links"><a class="proj-link" href="https://github.com/BlackHunter404x/StudyForce-App/releases/download/v3.1.2/app-release.apk" download>Download APK v3.1.2 &darr;</a><span class="download-note">Direct download — no GitHub login needed</span></div>
       </article>
       <article class="card proj" data-cat="app">
         <div class="proj-visual v-record" aria-hidden="true"><svg viewBox="0 0 400 152" preserveAspectRatio="xMidYMid slice"><circle cx="66" cy="120" r="52" fill="rgba(255,255,255,.06)"/><circle cx="348" cy="26" r="42" fill="rgba(255,255,255,.06)"/><rect x="162" y="16" width="76" height="120" rx="15" fill="rgba(255,255,255,.10)" stroke="#cfe6f5" stroke-width="3"/><rect x="186" y="24" width="28" height="5" rx="2.5" fill="#cfe6f5"/><circle cx="200" cy="70" r="21" fill="none" stroke="#ff5f57" stroke-width="5"/><circle cx="200" cy="70" r="9" fill="#ff5f57"/><path d="M178 112h44" stroke="rgba(255,255,255,.6)" stroke-width="5" stroke-linecap="round"/><path d="M120 52h-26M120 76h-38M120 100h-26M280 52h26M280 76h38M280 100h26" stroke="#7ee2a8" stroke-width="5" stroke-linecap="round" opacity=".75"/></svg></div>
@@ -641,6 +644,36 @@ footer{align-items:center}
 <script>
 'use strict';
 (function(){
+  // Always start at the top on entry: no scroll restoration, no leftover
+  // #hash jump, no smooth-scroll animation down the page and back up.
+  // Anchor links still work when clicked after the page has loaded.
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e) {}
+  window.scrollTo(0, 0);
+  var userMoved = false;
+  ['wheel','touchmove','keydown'].forEach(function(ev){
+    window.addEventListener(ev, function(){ userMoved = true; }, {passive:true, once:true});
+  });
+  window.addEventListener('load', function(){
+    if (!userMoved) window.scrollTo(0, 0);
+  });
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function goToHash(hash, smooth){
+    var target = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    if (target) target.scrollIntoView({behavior: (smooth && !reducedMotion) ? 'smooth' : 'auto', block:'start'});
+    else window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+      e.preventDefault();
+      userMoved = true;
+      try { history.pushState(null, '', hash); } catch(err) {}
+      goToHash(hash, true);
+    });
+  });
+  window.addEventListener('popstate', function(){ goToHash(location.hash, false); });
+
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // dark / light toggle (starts from the system setting)
